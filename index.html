@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNILIONS HALL OF FAME — 猛獅殿堂</title>
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/sf-pro-display">
+    <style>
+        :root {
+            /* 🦁 頂級高奢調色盤 */
+            --unilions-orange: #ff5500;       /* 核心：高飽和猛獅科技橘 */
+            --unilions-gold: #e5c158;         /* 榮耀：低調奢華香檳金 */
+            --bg-dark: #060608;               /* 背景：極致深邃超晶黑 */
+            --card-bg: rgba(255, 255, 255, 0.03); /* 高級感核心：3% 透明度微光透卡 */
+            --card-border: rgba(255, 255, 255, 0.08); /* 蘋果風細緻邊框 */
+            
+            --ios-blur: blur(25px);
+            --premium-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            --orange-glow: 0 0 30px rgba(255, 83, 0, 0.25);
+            --gold-glow: 0 0 30px rgba(229, 193, 88, 0.25);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.5);
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* 🌊 讓網頁背景有隱約的極光流動感 */
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at 50% -10%, #200d02 0%, var(--bg-dark) 60%); 
+            background-size: 120% 120%;
+            animation: aurora-flow 15s ease infinite alternate;
+            color: var(--text-primary); 
+            text-align: center; 
+            margin: 0; 
+            padding: 40px 20px; 
+            min-height: 100vh;
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+        @keyframes aurora-flow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* ✨ 幫文字加上隱約的金屬反光流向動畫 */
+        h1 { 
+            font-weight: 800; 
+            text-transform: uppercase;
+            font-size: 3.5rem; 
+            margin-top: 40px; 
+            margin-bottom: 5px; 
+            letter-spacing: 6px;
+            background: linear-gradient(120deg, #ffffff 30%, var(--unilions-gold) 50%, #ffffff 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine-text 5s linear infinite;
+        }
+        @keyframes shine-text {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            color: var(--unilions-gold);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 50px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* 🦁 蘋果風分類切換（膠囊造型） */
+        .category-container { 
+            margin-bottom: 30px; 
+            background: rgba(255, 255, 255, 0.04); 
+            padding: 6px; 
+            border-radius: 40px; 
+            border: 1px solid var(--card-border); 
+            display: inline-flex; 
+            gap: 5px;
+            backdrop-filter: var(--ios-blur);
+        }
+        .category-btn { 
+            background: transparent; 
+            color: var(--text-secondary); 
+            border: none; 
+            padding: 12px 32px; 
+            font-size: 0.95rem; 
+            font-weight: 600; 
+            cursor: pointer; 
+            border-radius: 40px; 
+            letter-spacing: 1px;
+        }
+        .category-btn.active { 
+            background: rgba(255, 255, 255, 0.1); 
+            color: #fff; 
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
+        }
+
+        /* 🦁 遊戲模式切換 */
+        .mode-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .mode-container { 
+            background: rgba(255,255,255,0.02); 
+            padding: 4px; 
+            border-radius: 40px; 
+            display: inline-flex; 
+            border: 1px solid var(--card-border);
+        }
+        .mode-btn { 
+            background: transparent; 
+            color: var(--text-secondary); 
+            border: none; 
+            padding: 8px 24px; 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            cursor: pointer; 
+            border-radius: 40px; 
+        }
+        .mode-btn.active { 
+            background: #fff; 
+            color: #000; 
+            font-weight: 700;
+        }
+
+        .rule-trigger-btn {
+            background: transparent;
+            color: var(--unilions-gold);
+            border: 1px solid rgba(229, 193, 88, 0.3);
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .rule-trigger-btn:hover {
+            border-color: var(--unilions-gold);
+            background: rgba(229, 193, 88, 0.05);
+        }
+
+        /* 🦁 奢華計分板 */
+        .scoreboard { 
+            background: rgba(255, 255, 255, 0.01); 
+            padding: 14px 35px; 
+            border-radius: 40px; 
+            font-size: 0.95rem; 
+            font-weight: 500;
+            margin-bottom: 45px; 
+            display: inline-flex; 
+            gap: 30px; 
+            border: 1px solid var(--card-border);
+            letter-spacing: 1px;
+        }
+        .scoreboard span { color: var(--unilions-orange); font-family: monospace, sans-serif; font-size: 1.15rem; font-weight: 700; }
+
+        /* 🟢 答對時的微光炸裂動畫（套用在計分板上） */
+        .score-flash-green {
+            animation: flash-green 0.5s ease-out;
+        }
+        @keyframes flash-green {
+            0% { box-shadow: 0 0 0px rgba(46, 204, 113, 0); }
+            50% { box-shadow: 0 0 25px rgba(46, 204, 113, 0.6); border-color: #2ecc71; }
+            100% { box-shadow: 0 0 0px rgba(46, 204, 113, 0); }
+        }
+
+        /* 🦁 核心舞台：極致毛玻璃 */
+        .game-stage { 
+            display: none; 
+            width: 100%; 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: var(--card-bg); 
+            backdrop-filter: var(--ios-blur); 
+            -webkit-backdrop-filter: var(--ios-blur); 
+            padding: 50px 40px; 
+            border-radius: 28px; 
+            border: 1px solid var(--card-border); 
+            box-shadow: var(--premium-shadow); 
+            position: relative;
+        }
+        .game-stage.active { display: block; animation: premium-entrance 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes premium-entrance { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .game-stage h2 { font-size: 1.2rem; color: var(--text-secondary); margin-top: 0; margin-bottom: 40px; font-weight: 400; letter-spacing: 2px; }
+
+        /* 🦁 頂級球員對決卡片 */
+        .vs-container { display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+        
+        .card { 
+            background: rgba(0, 0, 0, 0.4); border-radius: 24px; padding: 16px; width: 280px; cursor: pointer; border: 1px solid var(--card-border); position: relative; box-shadow: var(--premium-shadow);
+        }
+        .card:hover { 
+            transform: translateY(-12px); 
+            border-color: var(--unilions-orange); 
+            box-shadow: var(--orange-glow), var(--premium-shadow);
+        }
+        
+        /* 🃏 卡片優雅翻開登場動畫 */
+        .animate-left { animation: slide-in-left 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-right { animation: slide-in-right 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        @keyframes slide-in-left {
+            from { opacity: 0; transform: translateX(-40px) scale(0.95); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes slide-in-right {
+            from { opacity: 0; transform: translateX(40px) scale(0.95); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        /* 💥 頂級點擊彈簧回饋 */
+        .card:active, .option-btn:active, .category-btn:active {
+            transform: scale(0.94) !important;
+            transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card img { width: 100%; height: 360px; object-fit: cover; border-radius: 16px; margin-bottom: 20px; background: #000; border: 1px solid rgba(255,255,255,0.02); }
+        .card h3 { font-weight: 600; font-size: 1.4rem; margin: 5px 0; color: #fff; letter-spacing: 2px; }
+        .vs-text { font-size: 2.5rem; font-weight: 300; font-style: italic; color: rgba(255,255,255,0.15); margin: 20px 0; letter-spacing: -2px; }
+
+        .reveal-btn { 
+            background: #fff; color: #000; border: none; padding: 16px 45px; font-size: 1.1rem; font-weight: 700; border-radius: 40px; cursor: pointer; display: none; margin: 40px auto; letter-spacing: 2px; box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+        .reveal-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,255,255,0.2); }
+
+        /* 🦁 高級感排行榜 */
+        .rank-container { max-width: 900px; margin: 40px auto 0 auto; background: rgba(6, 6, 8, 0.8); backdrop-filter: var(--ios-blur); padding: 40px; border-radius: 28px; border: 1px solid var(--card-border); display: none; box-shadow: var(--premium-shadow); }
+        .rank-title { color: #fff; font-size: 1.6rem; font-weight: 700; margin-top: 0; margin-bottom: 30px; letter-spacing: 3px; }
+        .rank-list { display: flex; flex-direction: column; gap: 14px; text-align: left; max-height: 500px; overflow-y: auto; padding-right: 5px; }
+        .rank-list::-webkit-scrollbar { width: 4px; }
+        .rank-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+        .rank-item { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.01); padding: 18px 30px; border-radius: 16px; border: 1px solid var(--card-border); opacity: 0; transform: translateY(10px); }
+        .rank-item.top3 { border-left: 3px solid var(--unilions-gold); background: linear-gradient(90deg, rgba(229,193,88,0.03) 0%, rgba(0,0,0,0) 100%); font-weight: 600; }
+        .rank-item.top3 span:first-child { color: var(--unilions-gold); }
+        .rank-item.ios-opened { opacity: 1; transform: translateY(0); }
+
+        /* 🦁 盲測猜背號奢華介面 */
+        .quiz-container { display: flex; flex-direction: column; align-items: center; padding: 10px 0; }
+        .quiz-badge { background: rgba(255,255,255,0.05); color: var(--unilions-gold); border: 1px solid rgba(229, 193, 88, 0.3); font-size: 0.8rem; font-weight: 600; padding: 6px 20px; border-radius: 40px; margin-bottom: 25px; letter-spacing: 3px; }
+        .quiz-target-name { font-size: 4rem; font-weight: 800; color: #fff; margin: 10px 0 40px 0; letter-spacing: 4px; }
+        .options-container { display: flex; justify-content: center; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
+        
+        .option-btn { 
+            background: rgba(255,255,255,0.02); color: #fff; border: 1px solid var(--card-border); padding: 22px 50px; font-size: 1.8rem; font-weight: 700; border-radius: 16px; cursor: pointer; min-width: 150px; box-shadow: var(--premium-shadow);
+        }
+        .option-btn:hover:not(:disabled) { background: #fff; color: #000; border-color: #fff; transform: scale(1.05); }
+        .option-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .feedback { font-size: 1.2rem; font-weight: 500; margin-top: 40px; min-height: 30px; letter-spacing: 1px; }
+
+        /* 🎫 輸入名盒式樣 */
+        .login-box {
+            max-width: 400px; margin: 20px auto 0 auto; background: rgba(0,0,0,0.2); padding: 30px; border-radius: 20px; border: 1px dashed rgba(255,255,255,0.15);
+        }
+        .login-box h3 { font-size: 1rem; color: var(--text-secondary); margin-top: 0; letter-spacing: 1px; margin-bottom: 20px; font-weight: 400;}
+        .login-input {
+            width: 100%; background: rgba(0,0,0,0.5); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; color: #fff; text-align: center; font-size: 1.1rem; font-weight: 500; letter-spacing: 1px; margin-bottom: 20px;
+        }
+        .login-input:focus { border-color: var(--unilions-orange); outline: none; box-shadow: var(--orange-glow); }
+        .login-submit-btn {
+            background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--card-border); width: 100%; padding: 14px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 1rem;
+        }
+        .login-submit-btn:hover { background: #fff; color: #000; box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+
+        /* 🕹️ 緩衝畫面 */
+        .quiz-ready-box { padding: 30px 0; }
+        .quiz-ready-box p { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 40px; line-height: 1.8; letter-spacing: 0.5px; }
+        .start-quiz-btn {
+            background: linear-gradient(135deg, var(--unilions-gold) 0%, #c4a242 100%); color: #000; border: none; padding: 18px 60px; font-size: 1.2rem; font-weight: 700; border-radius: 40px; cursor: pointer; box-shadow: var(--gold-glow); letter-spacing: 1px;
+        }
+        .start-quiz-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(229, 193, 88, 0.4); }
+
+        /* 📜 頂級 Modal 彈窗 */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(15px); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; pointer-events: none;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: #0d0d11; border: 1px solid var(--card-border); border-radius: 28px; max-width: 480px; width: 90%; padding: 40px; text-align: left; box-shadow: var(--premium-shadow); transform: scale(0.95);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-content h3 { color: #fff; font-size: 1.4rem; margin-top: 0; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px; font-weight: 600; letter-spacing: 1px; }
+        .modal-content ul { padding-left: 20px; line-height: 2; color: var(--text-secondary); font-size: 0.95rem; }
+        .modal-content ul li strong { color: #fff; }
+        .close-modal-btn {
+            background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--card-border); width: 100%; padding: 14px; border-radius: 12px; margin-top: 30px; font-weight: 600; cursor: pointer;
+        }
+        .close-modal-btn:hover { background: #fff; color: #000; }
+
+        /* 🏆 結算特寫彈窗 */
+        .celebrate-content { text-align: center; background: radial-gradient(circle at 50% 0%, #1f140b 0%, #0d0d11 100%); border: 1px solid var(--unilions-gold); max-width: 500px; padding: 50px 40px; box-shadow: var(--gold-glow), var(--premium-shadow); }
+        .badge-icon { font-size: 4rem; margin-bottom: 15px; filter: drop-shadow(0 0 20px var(--unilions-gold)); animation: bounce 0.8s infinite alternate ease-in-out; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+        
+        .celebrate-title { font-size: 2.2rem; font-weight: 700; color: #fff; letter-spacing: 2px; margin-bottom: 8px; }
+        .player-tag { color: var(--unilions-gold); font-weight: 500; font-size: 1rem; margin-bottom: 30px; letter-spacing: 2px;}
+        .result-stats-card { background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 20px; padding: 25px; margin-bottom: 35px; }
+        .result-label { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 3px; }
+        .result-value { font-size: 3.5rem; font-weight: 700; color: var(--unilions-orange); margin: 5px 0; font-variant-numeric: tabular-nums; }
+        .play-again-btn {
+            background: #fff; color: #000; border: none; padding: 16px 40px; font-size: 1.1rem; font-weight: 700; border-radius: 40px; cursor: pointer; width: 100%; box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+        .play-again-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body>
+
+    <h1>UNILIONS HALL OF FAME</h1>
+    <div class="subtitle">🦁 統一獅 終極本命名人堂 🦁</div>
+
+    <div class="category-container">
+        <button id="btn-allStars" class="category-btn active">🔥 獅王全面大亂鬥</button>
+        <button id="btn-cheer" class="category-btn">💃 Uni-Girls 天使戰區</button>
+    </div>
+
+    <div class="mode-row">
+        <div class="mode-container">
+            <button id="btn-choice" class="mode-btn active">本命二選一</button>
+            <button id="btn-number" class="mode-btn">背號極速賽</button>
+        </div>
+        <button class="rule-trigger-btn" id="open-rules-btn">📜 查看積分規則</button>
+    </div>
+
+    <div class="scoreboard" id="scoreboard-choice">
+        <div>目前進度：<span id="voted-count">0</span> / <span id="total-rounds">80</span> 回合</div>
+    </div>
+    <div class="scoreboard" id="scoreboard-quiz" style="display: none;">
+        <div>🎯 當前積分：<span id="quiz-score">0</span> / 200 分</div>
+        <div>⏱️ 競速計時：<span id="quiz-timer">0.00</span> 秒</div>
+    </div>
+
+    <div id="choice-stage" class="game-stage active">
+        <h2>抉擇，成就終極本命！請點擊下方球員卡。</h2>
+        <div class="vs-container" id="vs-game-box">
+            <div class="card" id="card-left">
+                <img id="left-img" src="" alt="球員A">
+                <h3 id="left-name">球員A</h3>
+            </div>
+            <div class="vs-text">VS</div>
+            <div class="card" id="card-right">
+                <img id="right-img" src="" alt="球員B">
+                <h3 id="right-name">球員B</h3>
+            </div>
+        </div>
+        <button class="reveal-btn" id="reveal-btn-id">🏆 揭曉該分類終極排名！</button>
+    </div>
+
+    <div id="number-stage" class="game-stage">
+        <div id="quiz-login-screen" class="quiz-ready-box">
+            <h2 style="color: var(--unilions-orange); margin-bottom: 5px; font-weight: 700; letter-spacing: 2px;">PLAYER SIGN-IN</h2>
+            <p style="margin-bottom: 30px;">進入猛獅背號極速賽前，請登錄您的球員大名：</p>
+            <div class="login-box">
+                <h3>✍️ 輸入您的參賽暱稱</h3>
+                <input type="text" id="player-name-input" class="login-input" placeholder="例如：台南一號獅迷" maxlength="12">
+                <button id="login-submit-btn" class="login-submit-btn">進入戰場準備區 ➡️</button>
+            </div>
+        </div>
+
+        <div class="quiz-ready-box" id="quiz-ready-screen" style="display: none;">
+            <h2 style="color: var(--unilions-gold); margin-bottom: 10px; font-weight: 700; letter-spacing: 1px;">⚡ 200分背號極速衝刺賽 ⚡</h2>
+            <p>當前登錄選手：<strong id="ready-screen-player-tag" style="color:#fff;">---</strong><br><br>
+            按下下方按鈕後將啟動精密計時。答錯倒扣十分！<br>準備好你的滑鼠，以最短秒數衝過 200 分吧！</p>
+            <button class="start-quiz-btn" id="start-quiz-game-btn">🏁 啟動計時，開戰！</button>
+        </div>
+
+        <div class="quiz-container" id="quiz-playing-screen" style="display: none;">
+            <div class="quiz-badge" id="quiz-cat-badge">WHO IS THIS?</div>
+            <h3 class="quiz-target-name" id="quiz-name">???</h3>
+            <div class="options-container" id="options-box"></div>
+            <div class="feedback" id="feedback-text"></div>
+        </div>
+    </div>
+
+    <div class="rank-container" id="rank-section">
+        <h3 class="rank-title" id="rank-section-title">🏆 終極名人堂名冊</h3>
+        <div class="rank-list" id="rank-box"></div>
+    </div>
+
+    <div class="modal-overlay" id="rules-modal">
+        <div class="modal-content">
+            <h3>🦁 萊恩名人堂 競賽積分規則</h3>
+            <ul id="rules-text-content">
+                <li><strong>本命二選一：</strong>每次點擊你喜歡的卡片，該球員/女孩就能獲得 1 票。回合結束後將依票數高低排出你的主場人氣榜！</li>
+                <li><strong>背號極速賽：</strong>系統隨機出現名字，請在最快時間內選出正確背號。答對得 20 分，答錯倒扣 10 分，最快衝到 200 分即可通關！</li>
+            </ul>
+            <button class="close-modal-btn" id="close-rules-btn">我懂了，返回戰場</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="celebrate-modal">
+        <div class="modal-content celebrate-content">
+            <div class="badge-icon">👑</div>
+            <div class="celebrate-title">200分 衝刺達陣！</div>
+            <div id="modal-player-display" class="player-tag">登錄隊員：---</div>
+            <div class="result-stats-card">
+                <div class="result-label">⏱️ 最終通關秒數</div>
+                <div class="result-value"><span id="modal-final-time">0.00</span> 秒</div>
+            </div>
+            <button class="play-again-btn" id="modal-retry-btn">🐯 再次挑戰，刷新歷史！</button>
+        </div>
+    </div>
+
+    <script>
+        const database = {
+            allStars: [
+                { name: "林安可", imgKey: "ul77", number: "77", votes: 0 },
+                { name: "林岳平", imgKey: "ul11", number: "11", votes: 0 },
+                { name: "潘威倫", imgKey: "ul18", number: "18", votes: 0 },
+                { name: "陳傑憲", imgKey: "ul24", number: "24", votes: 0 },
+                { name: "蘇智傑", imgKey: "ul32", number: "32", votes: 0 },
+                { name: "高志綱", imgKey: "ul34", number: "34", votes: 0 },
+                { name: "胡智爲", imgKey: "ul58", number: "58", votes: 0 },
+                { name: "林靖凱", imgKey: "ul64", number: "64", votes: 0 },
+                { name: "陳重羽", imgKey: "ul65", number: "65", votes: 0 },
+                { name: "陳重廷", imgKey: "ul66", number: "66", votes: 0 },
+                { name: "林泓弦", imgKey: "ul67", number: "67", votes: 0 },
+                { name: "陳聖平", imgKey: "ul73", number: "73", votes: 0 },
+                { name: "戴伯丞", imgKey: "ul0", number: "0", votes: 0 },
+                { name: "林子豪", imgKey: "ul2", number: "2", votes: 0 },
+                { name: "朱迦恩", imgKey: "ul8", number: "8", votes: 0 },
+                { name: "陳鏞基", imgKey: "ul13", number: "13", votes: 0 },
+                { name: "邱智呈", imgKey: "ul14", number: "14", votes: 0 },
+                { name: "髙塩將樹", imgKey: "ul28", number: "28", votes: 0 },
+                { name: "鍾允華", imgKey: "ul29", number: "29", votes: 0 },
+                { name: "李其峰", imgKey: "ul30", number: "30", votes: 0 },
+                { name: "潘傑楷", imgKey: "ul35", number: "35", votes: 0 },
+                { name: "張皓崴", imgKey: "ul38", number: "38", votes: 0 },
+                { name: "獅帝芬", imgKey: "ul42", number: "42", votes: 0 },
+                { name: "布雷克", imgKey: "ul50", number: "50", votes: 0 },
+                { name: "潘武雄", imgKey: "ul55", number: "55", votes: 0 },
+                { name: "李軍", imgKey: "ul62", number: "62", votes: 0 },
+                { name: "吳承諭", imgKey: "ul57", number: "57", votes: 0 },
+                { name: "林詔恩", imgKey: "ul74", number: "74", votes: 0 },
+                { name: "高偉強", imgKey: "ul63", number: "63", votes: 0 },
+                { name: "喬登", imgKey: "ul87", number: "87", votes: 0 },
+                { name: "張翔", imgKey: "ul4", number: "4", votes: 0 },
+                { name: "許哲晏", imgKey: "ul10", number: "10", votes: 0 },
+                { name: "邱浩鈞", imgKey: "ul37", number: "37", votes: 0 },
+                { name: "劉軒荅", imgKey: "ul23", number: "23", votes: 0 },
+                { name: "陳韻文", imgKey: "ul12", number: "12", votes: 0 },
+                { name: "張宥謙", imgKey: "ul16", number: "16", votes: 0 },
+                { name: "江少慶", imgKey: "ul76", number: "76", votes: 0 },
+                { name: "林祖傑", imgKey: "ul39", number: "39", votes: 0 },
+                { name: "林佳緯", imgKey: "ul20", number: "20", votes: 0 },
+                { name: "李丞齡", imgKey: "ul6", number: "6", votes: 0 },
+                { name: "林子崴", imgKey: "ul17", number: "17", votes: 0 },
+                { name: "鄭副豪", imgKey: "ul48", number: "48", votes: 0 },
+                { name: "郭俊麟", imgKey: "ul75", number: "75", votes: 0 },
+                { name: "辛俊昇", imgKey: "ul69", number: "69", votes: 0 },
+                { name: "吳紹遠", imgKey: "ul78", number: "78", votes: 0 },
+                { name: "姚杰宏", imgKey: "ul79", number: "79", votes: 0 },
+            ],
+            cheer: [
+                { name: "斐棋", imgKey: "ug2", number: "2", votes: 0 },
+                { name: "Joy", imgKey: "ug5", number: "5", votes: 0 },
+                { name: "Yuki", imgKey: "ug7", number: "7", votes: 0 },
+                { name: "賴賴", imgKey: "ug14", number: "14", votes: 0 },
+                { name: "芮絲", imgKey: "ug19", number: "19", votes: 0 },
+                { name: "咪雅", imgKey: "ug21", number: "21", votes: 0 },
+                { name: "艾璐", imgKey: "ug22", number: "22", votes: 0 },
+                { name: "一七", imgKey: "ug17", number: "17", votes: 0 },
+                { name: "Maggie", imgKey: "ug26", number: "26", votes: 0 },
+                { name: "Manping", imgKey: "ug44", number: "44", votes: 0 },
+                { name: "瑟七", imgKey: "ug47", number: "47", votes: 0 },
+                { name: "艾莉森", imgKey: "ug48", number: "48", votes: 0 },
+                { name: "侯芳", imgKey: "ug59", number: "59", votes: 0 },
+                { name: "包子", imgKey: "ug64", number: "64", votes: 0 },
+                { name: "千紘", imgKey: "ug72", number: "72", votes: 0 },
+                { name: "希美", imgKey: "ug73", number: "73", votes: 0 },
+                { name: "柔一", imgKey: "ug61", number: "61", votes: 0 },
+                { name: "少少", imgKey: "ug99", number: "99", votes: 0 }
+            ]
+        };
+
+        let currentCategory = 'allStars';
+        let voteCount = 0;
+        let maxRounds = 80; 
+        let currentLeft = null, currentRight = null;
+        let currentMode = 'choice';
+
+        let quizScore = 0;
+        let quizStartTime = 0;
+        let quizTimerInterval = null;
+        let isQuizRunning = false;
+        let currentPlayerName = ""; 
+        let currentQuizItem = null;
+
+        // 綁定按鈕事件
+        document.getElementById('btn-allStars').addEventListener('click', () => switchCategory('allStars'));
+        document.getElementById('btn-cheer').addEventListener('click', () => switchCategory('cheer'));
+        document.getElementById('btn-choice').addEventListener('click', () => switchMode('choice'));
+        document.getElementById('btn-number').addEventListener('click', () => switchMode('number'));
+        
+        document.getElementById('card-left').addEventListener('click', () => castVote('left'));
+        document.getElementById('card-right').addEventListener('click', () => castVote('right'));
+        document.getElementById('reveal-btn-id').addEventListener('click', showFinalResult);
+        
+        document.getElementById('login-submit-btn').addEventListener('click', submitPlayerName);
+        document.getElementById('start-quiz-game-btn').addEventListener('click', startQuizGame);
+        document.getElementById('modal-retry-btn').addEventListener('click', () => {
+            document.getElementById('celebrate-modal').classList.remove('active');
+            stopAndResetQuiz();
+        });
+
+        document.getElementById('open-rules-btn').addEventListener('click', () => document.getElementById('rules-modal').classList.add('active'));
+        document.getElementById('close-rules-btn').addEventListener('click', () => document.getElementById('rules-modal').classList.remove('active'));
+
+        function trySetImg(el, key) {
+            const exts = ['jpg', 'jpeg', 'webp', 'png', 'avif'];
+            let i = 0;
+            function next() { if (i < exts.length) { el.src = `./${key}.${exts[i++]}`; } else { el.src = ''; } }
+            el.onerror = next;
+            next();
+        }
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            document.getElementById('btn-allStars').classList.toggle('active', cat === 'allStars');
+            document.getElementById('btn-cheer').classList.toggle('active', cat === 'cheer');
+            resetCategoryGame();
+        }
+
+        function resetCategoryGame() {
+            voteCount = 0;
+            maxRounds = currentCategory === 'allStars' ? 80 : 20; 
+            document.getElementById('total-rounds').innerText = maxRounds;
+            document.getElementById('voted-count').innerText = voteCount;
+            database[currentCategory].forEach(item => item.votes = 0);
+            
+            document.getElementById('vs-game-box').style.display = 'flex';
+            document.getElementById('reveal-btn-id').style.display = 'none';
+            document.getElementById('rank-section').style.display = 'none';
+            
+            nextMatch();
+            if(currentMode === 'number') stopAndResetQuiz();
+        }
+
+        function nextMatch() {
+            if (voteCount >= maxRounds) {
+                document.getElementById('vs-game-box').style.display = 'none';
+                document.getElementById('reveal-btn-id').style.display = 'block';
+                return;
+            }
+            const pool = database[currentCategory];
+            if(!pool || pool.length === 0) return;
+
+            let idxA = Math.floor(Math.random() * pool.length);
+            let idxB = Math.floor(Math.random() * pool.length);
+            while(idxA === idxB && pool.length > 1) { idxB = Math.floor(Math.random() * pool.length); }
+
+            currentLeft = pool[idxA]; currentRight = pool[idxB];
+            
+            const cardL = document.getElementById('card-left');
+            const cardR = document.getElementById('card-right');
+            
+            // 觸發重新登場動畫
+            cardL.classList.remove('animate-left');
+            cardR.classList.remove('animate-right');
+            void cardL.offsetWidth; void cardR.offsetWidth; // 強制重繪
+            cardL.classList.add('animate-left');
+            cardR.classList.add('animate-right');
+
+            document.getElementById('left-name').innerText = currentLeft.name;
+            document.getElementById('right-name').innerText = currentRight.name;
+            trySetImg(document.getElementById('left-img'), currentLeft.imgKey);
+            trySetImg(document.getElementById('right-img'), currentRight.imgKey);
+        }
+
+        function castVote(side) {
+            if (voteCount >= maxRounds) return;
+            voteCount++;
+            document.getElementById('voted-count').innerText = voteCount;
+            if (side === 'left') currentLeft.votes += 1;
+            else currentRight.votes += 1;
+            nextMatch();
+        }
+
+        function showFinalResult() {
+            document.getElementById('reveal-btn-id').style.display = 'none';
+            document.getElementById('rank-section').style.display = 'block';
+            
+            const sorted = [...database[currentCategory]].sort((a,b) => b.votes - a.votes);
+            const box = document.getElementById('rank-box');
+            box.innerHTML = "";
+
+            sorted.forEach((item, index) => {
+                if (item.votes === 0) return; 
+                const rItem = document.createElement('div');
+                rItem.className = 'rank-item';
+                if(index < 3) rItem.classList.add('top3');
+
+                let medal = `${index + 1}. `;
+                if (index === 0) medal = "🥇 終極本命王：";
+                if (index === 1) medal = "🥈 殿堂強者：";
+                if (index === 2) medal = "🥉 戰力大將：";
+
+                rItem.innerHTML = `<span>${medal} ${item.name} (背號 ${item.number})</span> <span>${item.votes} 票</span>`;
+                box.appendChild(rItem);
+                setTimeout(() => { rItem.classList.add('ios-opened'); }, index * 40);
+            });
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.getElementById('btn-choice').classList.toggle('active', mode === 'choice');
+            document.getElementById('btn-number').classList.toggle('active', mode === 'number');
+            document.getElementById('choice-stage').classList.toggle('active', mode === 'choice');
+            document.getElementById('number-stage').classList.toggle('active', mode === 'number');
+            
+            if (mode === 'choice') {
+                document.getElementById('scoreboard-choice').style.display = 'inline-flex';
+                document.getElementById('scoreboard-quiz').style.display = 'none';
+                document.getElementById('rank-section').style.display = voteCount >= maxRounds ? 'block' : 'none';
+            } else {
+                document.getElementById('scoreboard-choice').style.display = 'none';
+                document.getElementById('scoreboard-quiz').style.display = 'inline-flex';
+                document.getElementById('rank-section').style.display = 'none';
+                stopAndResetQuiz();
+            }
+        }
+
+        // ====== 🎯 背號極速賽 核心串接邏輯 ======
+        function stopAndResetQuiz() {
+            clearInterval(quizTimerInterval);
+            isQuizRunning = false;
+            quizScore = 0;
+            document.getElementById('quiz-score').innerText = quizScore;
+            document.getElementById('quiz-timer').innerText = "0.00";
+            
+            document.getElementById('quiz-login-screen').style.display = 'block';
+            document.getElementById('quiz-ready-screen').style.display = 'none';
+            document.getElementById('quiz-playing-screen').style.display = 'none';
+            document.getElementById('feedback-text').innerText = "";
+        }
+
+        function submitPlayerName() {
+            const input = document.getElementById('player-name-input').value.trim();
+            currentPlayerName = input || "匿名獅迷";
+            document.getElementById('ready-screen-player-tag').innerText = currentPlayerName;
+            
+            document.getElementById('quiz-login-screen').style.display = 'none';
+            document.getElementById('quiz-ready-screen').style.display = 'block';
+        }
+
+        function startQuizGame() {
+            document.getElementById('quiz-ready-screen').style.display = 'none';
+            document.getElementById('quiz-playing-screen').style.display = 'flex';
+            
+            quizScore = 0;
+            document.getElementById('quiz-score').innerText = quizScore;
+            isQuizRunning = true;
+            quizStartTime = performance.now();
+
+            quizTimerInterval = setInterval(() => {
+                const elapsed = (performance.now() - quizStartTime) / 1000;
+                document.getElementById('quiz-timer').innerText = elapsed.toFixed(2);
+            }, 30);
+
+            nextQuizQuestion();
+        }
+
+        function nextQuizQuestion() {
+            document.getElementById('feedback-text').innerText = "";
+            const pool = database[currentCategory]; // 從目前的分類（球員/Uni-Girls）資料庫中撈取
+            if (!pool || pool.length === 0) return;
+
+            // 隨機選一個目標對象
+            const targetIdx = Math.floor(Math.random() * pool.length);
+            currentQuizItem = pool[targetIdx];
+
+            document.getElementById('quiz-cat-badge').innerText = currentCategory === 'allStars' ? '獅王背號挑戰' : 'UG 天使背號挑戰';
+            document.getElementById('quiz-name').innerText = currentQuizItem.name;
+
+            // 建立不重複的 4 個隨機選項
+            const options = new Set([currentQuizItem.number]);
+            while (options.size < Math.min(4, pool.length)) {
+                const randItem = pool[Math.floor(Math.random() * pool.length)];
+                options.add(randItem.number);
+            }
+
+            // 打亂選項按鈕排序
+            const optionsArray = Array.from(options).sort(() => Math.random() - 0.5);
+            
+            const box = document.getElementById('options-box');
+            box.innerHTML = "";
+            
+            optionsArray.forEach(num => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = num;
+                btn.addEventListener('click', () => handleQuizAnswer(num));
+                box.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedNum) {
+            if (!isQuizRunning) return;
+
+            const scoreBoard = document.getElementById('scoreboard-quiz');
+            if (selectedNum === currentQuizItem.number) {
+                quizScore += 20;
+                document.getElementById('feedback-text').innerHTML = "<span style='color: #2ecc71;'>🟢 答對了！持續衝刺！</span>";
+                
+                // 觸發計分板綠色閃爍特效
+                scoreBoard.classList.remove('score-flash-green');
+                void scoreBoard.offsetWidth; // 觸發重繪
+                scoreBoard.add = scoreBoard.classList.add('score-flash-green');
+            } else {
+                quizScore = Math.max(0, quizScore - 10);
+                document.getElementById('feedback-text').innerHTML = `<span style='color: #e74c3c;'>❌ 答錯囉！正確是 ${currentQuizItem.number} 號</span>`;
+            }
+
+            document.getElementById('quiz-score').innerText = quizScore;
+
+            if (quizScore >= 200) {
+                endQuizGame();
+            } else {
+                setTimeout(nextQuizQuestion, 600);
+            }
+        }
+
+        function endQuizGame() {
+            isQuizRunning = false;
+            clearInterval(quizTimerInterval);
+            
+            const finalTime = document.getElementById('quiz-timer').innerText;
+            document.getElementById('modal-player-display').innerText = `登錄隊員：${currentPlayerName}`;
+            document.getElementById('modal-final-time').innerText = finalTime;
+            
+            document.getElementById('celebrate-modal').classList.add('active');
+        }
+
+        // 初始化遊戲
+        resetCategoryGame();
+    </script>
+</body>
+</html>
